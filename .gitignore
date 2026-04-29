@@ -1,0 +1,17 @@
+# Virtual environment
+env1/
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local/editor files
+.vscode/
+.idea/
+
+# Temporary audio files
+hindi_audio/temp_*.mp3
+*.wav
+*.tmp
