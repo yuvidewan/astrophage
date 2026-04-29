@@ -12,6 +12,8 @@ __pycache__/
 .idea/
 
 # Temporary audio files
+hindi_audio/
 hindi_audio/temp_*.mp3
 *.wav
+*.npy
 *.tmp
