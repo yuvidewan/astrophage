@@ -19,12 +19,14 @@ def merge_sample(sorted_samples):
     samples = []
     for sample in sorted_samples:
         y, sr = librosa.load(f"hindi_audio/{sample}", sr=None)
+        y, _ = librosa.effects.trim(y, top_db=30)
         y = librosa.util.normalize(y)
 
         mfcc = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=13)
+        mfcc = mfcc[1:]
         # mfcc = (mfcc - mfcc.mean(axis=1,keepdims=True)) / (mfcc.std(axis=1,keepdims=True)+ 1e-8)
-        mfcc = mfcc.mean(axis=1)
-        samples.append(mfcc)
+        features = np.concatenate([mfcc.mean(axis=1), mfcc.std(axis=1)])
+        samples.append(features)
 
     return samples
     

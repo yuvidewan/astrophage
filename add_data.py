@@ -27,12 +27,14 @@ def get_sample():
 
 def extract_mfcc(wav_path):
     y, sr = librosa.load(wav_path,sr=None)
+    y, _ = librosa.effects.trim(y, top_db=30)
     y = librosa.util.normalize(y)
     mfcc = librosa.feature.mfcc(y=y,sr=sr,n_mfcc=13)
+    mfcc = mfcc[1:]
 
     # mfcc = (mfcc - mfcc.mean(axis=1, keepdims=True)) / (mfcc.std(axis=1, keepdims=True) + 1e-8)
-    mfcc = mfcc.mean(axis=1)
-    return np.array(mfcc).astype("float32")
+    features = np.concatenate([mfcc.mean(axis=1), mfcc.std(axis=1)])
+    return np.array(features).astype("float32")
 
 os.makedirs(AUDIO_DIR,exist_ok=True)
 
