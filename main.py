@@ -79,4 +79,3 @@ print("Predicted file:", predicted_file)
 print("Predicted text:", predicted_text)
 print("Distance:", D[0][0])
 
-print("garv bewafa")
